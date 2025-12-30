@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTRESSI | Vœux Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: linear-gradient(135deg, #1a0033, #4a00e0, #8e2de2);
+            --card-bg: rgba(40, 0, 80, 0.6);
+            --accent-color: #ff00cc;
+            --text-color: #ffffff;
+            --secondary-text: #b388ff;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        .step { display: none; animation: fadeIn 0.5s ease; }
+        .step.active { display: flex; flex-direction: column; gap: 25px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { font-size: 2.5rem; font-weight: 700; text-align: center; margin-bottom: 10px; background: linear-gradient(to right, #fff, var(--accent-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { font-size: 1.5rem; font-weight: 600; text-align: center; margin-bottom: 15px; color: var(--text-color); }
+        p.intro { text-align: center; color: var(--secondary-text); margin-bottom: 20px; }
+
+        .btn-primary {
+            background: linear-gradient(to right, #8e2de2, var(--accent-color));
+            color: var(--text-color);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(142, 45, 226, 0.4); }
+
+        .grid-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .card-option {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+        .card-option:hover { border-color: var(--accent-color); background: rgba(142, 45, 226, 0.2); }
+        .card-option i { font-size: 2rem; color: var(--accent-color); margin-bottom: 10px; }
+
+        .toggle-switch { display: flex; background: rgba(255, 255, 255, 0.1); border-radius: 50px; padding: 5px; }
+        .toggle-btn { flex: 1; padding: 10px; border: none; background: transparent; color: var(--secondary-text); border-radius: 50px; cursor: pointer; transition: 0.3s; font-weight: 500; }
+        .toggle-btn.active { background: var(--accent-color); color: var(--text-color); }
+
+        .upload-zone {
+            width: 120px; height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed var(--accent-color);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            cursor: pointer; overflow: hidden; position: relative;
+        }
+        .upload-zone img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
+        .upload-zone i { font-size: 2rem; color: var(--accent-color); margin-bottom: 5px; }
+        .upload-zone span { font-size: 0.8rem; color: var(--secondary-text); }
+
+        input, select, textarea {
+            width: 100%; padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 10px; color: var(--text-color);
+            font-family: inherit; margin-bottom: 15px;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-color); }
+        select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23ff00cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; background-size: 16px; }
+
+        .message-area { position: relative; }
+        .btn-magic {
+            position: absolute; bottom: 25px; right: 10px;
+            background: var(--accent-color); color: var(--text-color);
+            border: none; padding: 8px 12px; border-radius: 20px;
+            font-size: 0.8rem; cursor: pointer; font-weight: 600;
+        }
+
+        .color-picker-label { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; color: var(--secondary-text); font-size: 0.9rem; }
+        input[type="color"] { padding: 0; border: none; height: 40px; cursor: pointer; background: transparent; }
+
+        .final-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px; padding: 30px;
+            text-align: center;
+            border: 2px solid var(--accent-color);
+            position: relative; overflow: hidden;
+        }
+        .final-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, var(--accent-color) 0%, transparent 60%); opacity: 0.1; animation: rotate 10s linear infinite; }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .final-photo-container { width: 100px; height: 100px; margin: 0 auto 20px; border-radius: 50%; overflow: hidden; border: 3px solid var(--accent-color); box-shadow: 0 0 20px rgba(255, 0, 204, 0.5); position: relative; z-index: 1; }
+        .final-photo-container img { width: 100%; height: 100%; object-fit: cover; }
+        #finalName { font-size: 1.8rem; font-weight: 700; margin-bottom: 10px; color: var(--accent-color); position: relative; z-index: 1; }
+        #finalMessage { font-size: 1.1rem; line-height: 1.6; color: var(--secondary-text); position: relative; z-index: 1; }
+
+        footer { text-align: center; margin-top: 20px; font-size: 0.8rem; color: var(--secondary-text); }
+        footer span { color: var(--accent-color); font-weight: 600; }
+
+        /* Responsive */
+        @media (max-width: 400px) { .container { padding: 20px; } h1 { font-size: 2rem; } .btn-primary { width: 100%; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="step-1" class="step active">
+            <h1>Vœux 2025</h1>
+            <p class="intro">Créez une expérience unique et inoubliable pour ceux que vous aimez.</p>
+            <button class="btn-primary" onclick="goToStep(2)">Commencer <i class="fas fa-arrow-right"></i></button>
+        </div>
+
+        <div id="step-2" class="step">
+            <h2>Choisissez l'occasion</h2>
+            <div class="grid-options">
+                <div class="card-option" onclick="selectOccasion('Noël')"><i class="fas fa-tree"></i><p>Noël</p></div>
+                <div class="card-option" onclick="selectOccasion('Bonne Année')"><i class="fas fa-glass-cheers"></i><p>Bonne Année</p></div>
+                <div class="card-option" onclick="selectOccasion('Anniversaire')"><i class="fas fa-birthday-cake"></i><p>Anniversaire</p></div>
+                <div class="card-option" onclick="selectOccasion('Autre')"><i class="fas fa-heart"></i><p>Autre</p></div>
+            </div>
+        </div>
+
+        <div id="step-3" class="step">
+            <h2>Pour qui ?</h2>
+            <div class="toggle-switch">
+                <button id="btn-crush" class="toggle-btn active" onclick="setTarget('crush')">Mon Crush 😍</button>
+                <button id="btn-ami" class="toggle-btn" onclick="setTarget('ami')">Un(e) Ami(e) 🤜🤛</button>
+            </div>
+
+            <div class="upload-zone" onclick="document.getElementById('photoInput').click()">
+                <img id="preview" src="#" alt="" style="display:none;">
+                <i class="fas fa-camera"></i>
+                <span>Ajouter photo</span>
+                <input type="file" id="photoInput" accept="image/*" onchange="previewImage(event)" hidden>
+            </div>
+
+            <input type="text" id="nameInput" placeholder="Son prénom ou surnom">
+            
+            <select id="genderInput">
+                <option value="F">Femme 👩</option>
+                <option value="H">Homme 👨</option>
+            </select>
+
+            <div class="message-area">
+                <textarea id="messageInput" placeholder="Écrivez votre message..." rows="4"></textarea>
+                <button type="button" class="btn-magic" onclick="generateMessage()">✨ IA Msg</button>
+            </div>
+
+            <div class="color-picker-label"><label>Couleur du thème :</label></div>
+            <input type="color" id="colorInput" value="#ff00cc" onchange="changeTheme(this.value)">
+
+            <button class="btn-primary" onclick="finalizeCard()">Créer la surprise</button>
+        </div>
+
+        <div id="step-4" class="step">
+            <h2>Votre création</h2>
+            <div class="final-card" id="finalCard">
+                <div class="final-photo-container">
+                    <img id="finalImage" src="" alt="Photo" style="display:none;">
+                </div>
+                <h2 id="finalName">Nom</h2>
+                <p id="finalMessage">Message...</p>
+            </div>
+            <button class="btn-primary" onclick="shareSite()"><i class="fas fa-share-alt"></i> Partager</button>
+        </div>
+
+    </div>
+
+    <footer>Développée par <span>Ltressi🫡✊️tchanah</span></footer>
+
+    <script>
+        let currentTarget = 'crush'; let selectedOccasion = '';
+        function goToStep(s) { document.querySelectorAll('.step').forEach(el => el.classList.remove('active')); document.getElementById(`step-${s}`).classList.add('active'); }
+        function selectOccasion(o) { selectedOccasion = o; goToStep(3); }
+        function setTarget(t) { currentTarget = t; document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active')); document.getElementById(`btn-${t}`).classList.add('active'); }
+        function previewImage(e) { const f = e.target.files[0]; if(f){ const r = new FileReader(); r.onload = function(e){ document.getElementById('preview').src = e.target.result; document.getElementById('preview').style.display = 'block'; }; r.readAsDataURL(f); } }
+        function generateMessage() { const n = document.getElementById('nameInput').value || "toi"; const msgs = currentTarget === 'crush' ? [`${n}, tu es ma plus belle histoire de 2025.`, `Mon seul vœu pour cette année, c'est nous, ${n}.`,`mon bb d'amour 2026 ne vas pas nous rater`,`cette surpeise elle est rien que pour toi baby ${n}.`] : [`Bonne année ${n} ! On déchire tout ensemble.`, `Force et succès pour toi en 2025, ${n} !`,`Dieu veille sur nous bonne annee ma belle`]; document.getElementById('messageInput').value = msgs[Math.floor(Math.random()*msgs.length)]; }
+        function changeTheme(c) { document.documentElement.style.setProperty('--accent-color', c); }
+        function finalizeCard() { document.getElementById('finalName').innerText = document.getElementById('nameInput').value || "Inconnu"; document.getElementById('finalMessage').innerText = document.getElementById('messageInput').value; document.getElementById('finalImage').src = document.getElementById('preview').src; document.getElementById('finalImage').style.display = document.getElementById('preview').src ? 'block' : 'none'; goToStep(4); }
+        function shareSite() { if(navigator.share){ navigator.share({title:'Surprise !', text:`Une carte pour toi par Ltressi.`, url:window.location.href}); }else{ alert("Copiez le lien : " + window.location.href); } }
+    </script>
+</body>
+</html>
