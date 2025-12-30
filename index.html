@@ -6,6 +6,7 @@
     <title>LTRESSI | Vœux Premium</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         :root {
             --primary-bg: linear-gradient(135deg, #1a0033, #4a00e0, #8e2de2);
@@ -219,7 +220,42 @@
         function generateMessage() { const n = document.getElementById('nameInput').value || "toi"; const msgs = currentTarget === 'crush' ? [`${n}, tu es ma plus belle histoire de 2025.`, `Mon seul vœu pour cette année, c'est nous, ${n}.`,`mon bb d'amour 2026 ne vas pas nous rater`,`cette surpeise elle est rien que pour toi baby ${n}.`] : [`Bonne année ${n} ! On déchire tout ensemble.`, `Force et succès pour toi en 2025, ${n} !`,`Dieu veille sur nous bonne annee ma belle`]; document.getElementById('messageInput').value = msgs[Math.floor(Math.random()*msgs.length)]; }
         function changeTheme(c) { document.documentElement.style.setProperty('--accent-color', c); }
         function finalizeCard() { document.getElementById('finalName').innerText = document.getElementById('nameInput').value || "Inconnu"; document.getElementById('finalMessage').innerText = document.getElementById('messageInput').value; document.getElementById('finalImage').src = document.getElementById('preview').src; document.getElementById('finalImage').style.display = document.getElementById('preview').src ? 'block' : 'none'; goToStep(4); }
-        function shareSite() { if(navigator.share){ navigator.share({title:'Surprise !', text:`Une carte pour toi par Ltressi.`, url:window.location.href}); }else{ alert("Copiez le lien : " + window.location.href); } }
+        async function shareSite() {
+            const card = document.getElementById('capture'); // La div qui contient le résultat final
+            
+            // 1. On transforme la div en Canvas (image)
+            const canvas = await html2canvas(card, {
+                backgroundColor: null, // Garde le fond transparent si besoin
+                scale: 2, // Augmente la qualité de l'image
+                useCORS: true // Permet de capturer les images venant d'ailleurs
+            });
+        
+            // 2. On convertit le canvas en Blob (données d'image)
+            canvas.toBlob(async (blob) => {
+                const file = new File([blob], "ma-surprise.png", { type: "image/png" });
+                
+                // 3. On utilise l'API Web Share pour partager le FICHIER
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            files: [file],
+                            title: 'creee ta surprise avec Ltressi🫡',
+                            text: 'Regarde ce que j\'ai créé pour toi ! \nDéveloppé par Ltressi🫡',
+                        });
+                    } catch (err) {
+                        console.error("Erreur de partage:", err);
+                    }
+                } else {
+                    // Si le navigateur ne supporte pas le partage de fichiers (ex: PC)
+                    // On télécharge l'image automatiquement à la place
+                    const link = document.createElement('a');
+                    link.download = 'ma-surprise-ltressi.png';
+                    link.href = canvas.toDataURL();
+                    link.click();
+                    alert("L'image a été téléchargée ! Tu peux maintenant l'envoyer.");
+                }
+            });
+        }
     </script>
 </body>
 </html>
